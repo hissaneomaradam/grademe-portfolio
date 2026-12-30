@@ -2,17 +2,17 @@
 
 ListNode	*sort_list(ListNode *lst, int (*cmp)(int, int))
 {
-	ListNode    *curr;
-    int sorted;
+	ListNode *curr;
     int tmp;
-    sorted = 0;
+    int sorted = 0;
+
     while (!sorted)
     {
-        curr = lst;
         sorted = 1;
+        curr = lst;
         while (curr->next)
         {
-            if(!cmp(curr->data, curr->next->data))
+            if (!cmp(curr->data, curr->next->data))
             {
                 tmp = curr->data;
                 curr->data = curr->next->data;
@@ -21,7 +21,6 @@ ListNode	*sort_list(ListNode *lst, int (*cmp)(int, int))
             }
             curr = curr->next;
         }
-        
     }
 	return (lst);
 }
